@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sarab’s Research Hub (EN default)</title>
+<style>
+  :root {
+    --bg: #0f172a;          /* slate-900 */
+    --card: #111827;        /* gray-900 */
+    --muted: #9ca3af;       /* gray-400 */
+    --accent: #22c55e;      /* green-500 */
+    --text: #e5e7eb;        /* gray-200 */
+    --pill: #1f2937;        /* gray-800 */
+    --tab: #334155;         /* slate-700 */
+    --tab-active: #1e293b;  /* slate-800 */
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+    background: linear-gradient(180deg, #0b1220, #0f172a 30%);
+    color: var(--text);
+  }
+  header {
+    padding: 24px;
+    border-bottom: 1px solid #1f2937;
+    background: rgba(2,6,23,0.6);
+    backdrop-filter: blur(6px);
+    position: sticky; top: 0; z-index: 10;
+  }
+  .title {
+    font-size: 22px; font-weight: 700; letter-spacing: 0.2px;
+  }
+  .subtitle {
+    margin-top: 4px; color: var(--muted); font-size: 14px;
+  }
+  .shell {
+    max-width: 1100px; margin: 0 auto; padding: 18px 24px 40px;
+  }
+  .search-card {
+    background: var(--card);
+    border: 1px solid #1f2937;
+    border-radius: 16px;
+    padding: 16px;
+    margin: 16px 0 22px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  }
+  .row { display: flex; flex-wrap: wrap; gap: 10px; }
+  input[type="text"] {
+    flex: 1 1 360px;
+    background: #0b1220;
+    border: 1px solid #263348;
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: var(--text);
+    font-size: 15px;
+    outline: none;
+  }
+  .btn {
+    background: var(--accent);
+    color: #0b1220;
+    border: none;
+    padding: 12px 14px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .btn:active { transform: translateY(1px); }
+  .pill {
+    display: inline-block;
+    background: var(--pill);
+    color: var(--text);
+    border: 1px solid #1f2937;
+    border-radius: 999px;
+    padding: 8px 12px;
+    font-size: 13px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .hint { font-size: 12px; color: var(--muted); margin-top: 8px; }
+  .tabs {
+    display: flex; gap: 6px; flex-wrap: wrap;
+    margin: 10px 0 16px;
+  }
+  .tab {
+    background: var(--tab);
+    color: #cbd5e1;
+    border-radius: 10px;
+    padding: 10px 12px;
+    font-size: 14px;
+    cursor: pointer;
+    border: 1px solid #1f2937;
+  }
+  .tab.active { background: var(--tab-active); color: #fff; border-color: #3b4453; }
+  .panel {
+    display: none;
+    background: var(--card);
+    border: 1px solid #1f2937;
+    border-radius: 16px;
+    padding: 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+  }
+  .panel.active { display: block; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+  }
+  .tile {
+    background: #0b1220;
+    border: 1px solid #263348;
+    border-radius: 14px;
+    padding: 14px;
+  }
+  .tile h4 { margin: 0 0 8px; font-size: 15px; }
+  .tile a { color: #93c5fd; text-decoration: none; font-weight: 600; }
+  .badge { font-size: 11px; color: #a3e635; margin-left: 6px; }
+  .tip { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.35; }
+  footer { color: var(--muted); font-size: 12px; text-align: center; padding: 24px 12px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="shell">
+      <div class="title">Sarab’s Research Hub <span class="badge">EN default</span></div>
+      <div class="subtitle">One click to search trusted, free sources across Medical, Psychology, Coaching, Advocacy, and more (English first — switch to Arabic when needed).</div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="search-card">
+      <div class="row">
+        <input id="q" type="text" placeholder="Type your topic (e.g., motivational interviewing in obesity, weight bias in healthcare)…" />
+        <button class="btn" onclick="searchAll()">Search: Scholar + CORE</button>
+      </div>
+      <div class="hint">Default language: English. You can switch to Arabic inside each site if needed.</div>
+      <div style="margin-top:10px; display:flex; gap:8px; flex-wrap: wrap;">
+        <a class="pill" href="#" onclick="searchSite('scholar')">Google Scholar</a>
+        <a class="pill" href="#" onclick="searchSite('core')">CORE</a>
+        <a class="pill" href="#" onclick="searchSite('pmc')">PubMed Central</a>
+        <a class="pill" href="#" onclick="searchSite('pubpsych')">PubPsych</a>
+        <a class="pill" href="#" onclick="searchSite('eric')">ERIC</a>
+        <a class="pill" href="#" onclick="searchSite('doaj')">DOAJ</a>
+        <a class="pill" href="#" onclick="searchSite('oatd')">OATD</a>
+        <a class="pill" href="#" onclick="searchSite('cochrane')">Cochrane (summaries)</a>
+        <a class="pill" href="#" onclick="searchSite('who')">WHO Library</a>
+      </div>
+    </section>
+
+    <section>
+      <div class="tabs">
+        <div class="tab active" data-tab="latest">Latest Research</div>
+        <div class="tab" data-tab="medical">Medical & Obesity</div>
+        <div class="tab" data-tab="psych">Psychology & Positive Psych</div>
+        <div class="tab" data-tab="coaching">Coaching & Behavioral</div>
+        <div class="tab" data-tab="advocacy">Advocacy & Social Impact</div>
+        <div class="tab" data-tab="cross">Cross‑Disciplinary</div>
+      </div>
+
+      <!-- Latest Research -->
+      <div id="panel-latest" class="panel active">
+        <div class="grid">
+          <div class="tile">
+            <h4>Obesity Medicine – New</h4>
+            <a href="#" onclick="quick('obesity medicine')">Open in Scholar, CORE, PMC</a>
+            <div class="tip">Jumps to newest results (sort by date) in multiple sources.</div>
+          </div>
+          <div class="tile">
+            <h4>Family Medicine – New</h4>
+            <a href="#" onclick="quick('family medicine')">Open in Scholar, CORE, PMC</a>
+            <div class="tip">Great for guidelines and primary care updates.</div>
+          </div>
+          <div class="tile">
+            <h4>Positive Psychology – New</h4>
+            <a href="#" onclick="quick('positive psychology interventions')">Open in Scholar, CORE, PubPsych</a>
+            <div class="tip">Evidence-based interventions, well-being, resilience.</div>
+          </div>
+          <div class="tile">
+            <h4>Motivational Interviewing – New</h4>
+            <a href="#" onclick="quick('motivational interviewing obesity')">Open in Scholar, CORE, ERIC</a>
+            <div class="tip">Behavior change and patient communication.</div>
+          </div>
+          <div class="tile">
+            <h4>Weight Bias in Healthcare – New</h4>
+            <a href="#" onclick="quick('weight bias healthcare')">Open in Scholar, CORE, DOAJ</a>
+            <div class="tip">Advocacy-focused evidence and equity research.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Medical & Obesity -->
+      <div id="panel-medical" class="panel">
+        <div class="grid">
+          <div class="tile">
+            <h4><a href="https://www.ncbi.nlm.nih.gov/pmc/" target="_blank">PubMed Central (PMC)</a> <span class="badge">EN</span></h4>
+            <div class="tip">Free full‑text biomedical & life sciences. Tip: after searching, choose “Best Match” or “Most Recent”.</div>
+          </div>
+          <div class="tile">
+            <h4><a href="https://www.globalhealthlibrary.net/" target="_blank">WHO Global Health Library</a> <span class="badge">EN</span></h4>
+            <div class="tip">Global guidelines and policy. Tip: use filters for region & year.</div>
+          </div>
+          <div class="tile">
+            <h4><a href="https://www.who.int/ar/library" target="_blank">المكتبة الطبية العالمية – منظمة الصحة العالمية</a> <span class="badge">AR</span></h4>
+            <div class="tip">مصادر عربية من منظمة الصحة العالمية. استخدمي البحث بالمصطلحات الطبية العربية.</div>
+          </div>
+          <div class="tile">
+            <h4><a href="https://www.cochranelibrary.com/" target="_blank">Cochrane Library (summaries)</a> <span class="badge">EN</span></h4>
+            <div class="tip">Read abstracts & plain‑language summaries of systematic reviews for free.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Psychology & Positive Psych -->
+      <div id="panel-psych" class="panel">
+        <div class="grid">
+          <div class="tile">
+            <h4><a href="https://pubpsych.zpid.de/pubpsych/" target="_blank">PubPsych</a> <span class="badge">EN</span></h4>
+            <div class="tip">Psychology search across multiple databases. Tip: use “Document type: Full text”.</div>
+          </div>
+          <div class="tile">
+            <h4><a href="https://psycnet.apa.org/search" target="_blank">APA PsycNet – Free content</a> <span class="badge">EN</span></h4>
+            <div class="tip">Explore open articles and summaries. Tip: filter to open access where available.</div>
+          </div>
+          <div class="tile">
+            <h4><a href="https://www.daralmandumah.com/" target="_blank">دار المنظومة (علم النفس)</a> <span class="badge">AR</span></h4>
+            <div class="tip">بعض المحتوى مفتوح، وقد تحتاجين لإنشاء حساب مجاني للوصول.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Coaching & Behavioral -->
+      <div id="panel-coaching" class="panel">
+        <div class="grid">
+          <div class="tile">
+            <h4><a href="https://eric.ed.gov/" target="_blank">ERIC</a> <span class="badge">EN</span></h4>
+            <div class="tip">Education/coaching/motivation. Tip: check “Peer reviewed” and set year range.</div>
+          </div>
+          <div class="tile">
+            <h4><a href="https://core.ac.uk/" target="_blank">CORE</a> <span class="badge">EN</span></h4>
+            <div class="tip">Massive open‑access aggregator. Tip: toggle “Open Access” and sort by recency.</div>
+          </div>
+          <div class="tile">
+            <h4><a href="https://adl.arabdigilib.com/" target="_blank">المكتبة الرقمية العربية</a> <span class="badge">AR</span></h4>
+            <div class="tip">بحوث عربية متعددة التخصصات — قد تتطلب تسجيلًا مجانيًا.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Advocacy & Social Impact -->
+      <div id="panel-advocacy" class="panel">
+        <div class="grid">
+          <div class="tile">
+            <h4><a href="https://doaj.org/" target="_blank">DOAJ</a> <span class="badge">EN</span></h4>
+            <div class="tip">Directory of Open Access Journals. Tip: filter by subject area (e.g., Public Health, Policy).</div>
+          </div>
+          <div class="tile">
+            <h4><a href="https://oatd.org/" target="_blank">OATD</a> <span class="badge">EN</span></h4>
+            <div class="tip">Open theses/dissertations. Tip: use quotes for exact phrases (e.g., “civil peace”).</div>
+          </div>
+          <div class="tile">
+            <h4><a href="https://www.almanhal.com/" target="_blank">المنهل (رسائل جامعية عربية)</a> <span class="badge">AR</span></h4>
+            <div class="tip">رسائل جامعية عربية — يتطلب غالبًا حسابًا؛ ابحثي عن المحتوى المفتوح أولًا.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cross-Disciplinary -->
+      <div id="panel-cross" class="panel">
+        <div class="grid">
+          <div class="tile">
+            <h4><a href="https://scholar.google.com/?hl=en" target="_blank">Google Scholar</a> <span class="badge">EN</span></h4>
+            <div class="tip">Broad search. Tip: click the left sidebar to filter “Since 2019/2020/…”, sort by date for latest.</div>
+          </div>
+          <div class="tile">
+            <h4><a href="https://scholar.google.com/?hl=ar" target="_blank">Google Scholar</a> <span class="badge">AR</span></h4>
+            <div class="tip">البحث بالعربية عند الحاجة. Tip: استخدمي عبارات دقيقة بالعربية للحصول على نتائج أنسب.</div>
+          </div>
+          <div class="tile">
+            <h4><a href="https://www.cochranelibrary.com/" target="_blank">Cochrane Library</a> <span class="badge">EN</span></h4>
+            <div class="tip">Evidence syntheses. Tip: read the free abstracts & plain‑language summaries.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Built for Sarab • English default • Toggle Arabic inside individual sources when needed.
+  </footer>
+
+<script>
+  const tabs = document.querySelectorAll('.tab');
+  const panels = {
+    latest: document.getElementById('panel-latest'),
+    medical: document.getElementById('panel-medical'),
+    psych: document.getElementById('panel-psych'),
+    coaching: document.getElementById('panel-coaching'),
+    advocacy: document.getElementById('panel-advocacy'),
+    cross: document.getElementById('panel-cross')
+  };
+  tabs.forEach(t => {
+    t.addEventListener('click', () => {
+      tabs.forEach(x => x.classList.remove('active'));
+      t.classList.add('active');
+      Object.values(panels).forEach(p => p.classList.remove('active'));
+      const key = t.dataset.tab;
+      panels[key].classList.add('active');
+    });
+  });
+
+  function val() {
+    return document.getElementById('q').value.trim();
+  }
+  function openNew(url) {
+    window.open(url, '_blank', 'noopener');
+  }
+  function enc(s) {
+    return encodeURIComponent(s);
+  }
+
+  // Site-specific search helpers (EN default where possible)
+  function searchSite(site) {
+    const q = val() || '';
+    if (!q) { alert('Type a topic first.'); return; }
+    if (site === 'scholar') openNew(`https://scholar.google.com/scholar?hl=en&as_sdt=0%2C5&q=${enc(q)}&scisbd=1`);
+    if (site === 'core')    openNew(`https://core.ac.uk/search?q=${enc(q)}&sortBy=recency`);
+    if (site === 'pmc')     openNew(`https://www.ncbi.nlm.nih.gov/pmc/?term=${enc(q)}&filter=years.2019-2035`);
+    if (site === 'pubpsych')openNew(`https://pubpsych.zpid.de/pubpsych/?q=${enc(q)}&sort=newest`);
+    if (site === 'eric')    openNew(`https://eric.ed.gov/?q=${enc(q)}&pr=on&ft=on`);
+    if (site === 'doaj')    openNew(`https://doaj.org/search/articles?q=${enc(q)}&sort=year%3Adesc`);
+    if (site === 'oatd')    openNew(`https://oatd.org/oatd/search?q=${enc(q)}&sort=date`);
+    if (site === 'cochrane')openNew(`https://www.cochranelibrary.com/search?searchBy=1&keyword=${enc(q)}`);
+    if (site === 'who')     openNew(`https://www.globalhealthlibrary.net/php/index.php?query=${enc(q)}`);
+  }
+
+  function searchAll() {
+    const q = val() || '';
+    if (!q) { alert('Type a topic first.'); return; }
+    searchSite('scholar');
+    setTimeout(() => searchSite('core'), 200);
+  }
+
+  // Quick multi-site openers for preset topics in "Latest Research"
+  function quick(topic) {
+    document.getElementById('q').value = topic;
+    const openers = {
+      "obesity medicine": ['scholar','core','pmc'],
+      "family medicine": ['scholar','core','pmc'],
+      "positive psychology interventions": ['scholar','core','pubpsych'],
+      "motivational interviewing obesity": ['scholar','core','eric'],
+      "weight bias healthcare": ['scholar','core','doaj']
+    };
+    (openers[topic] || ['scholar','core']).forEach((s, i) => setTimeout(() => searchSite(s), i*200));
+  }
+</script>
+</body>
+</html>
